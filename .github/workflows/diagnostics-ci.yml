@@ -1,0 +1,23 @@
+name: Diagnostics & Script Lint
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint-and-validate:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: ShellCheck Diagnostic Script
+        run: |
+          shellcheck scripts/macos-diag.sh || true
+
+      - name: Test Script Execution
+        run: |
+          chmod +x scripts/macos-diag.sh
+          ./scripts/macos-diag.sh
